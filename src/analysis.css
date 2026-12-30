@@ -1,0 +1,272 @@
+#windToggle {
+  position: absolute;
+  bottom: calc(var(--ui-bottom) + 95px);
+  left: calc(var(--globe-x) + 165px);
+  height: 41px;
+  gap: 7px;
+  padding: 0 13px;
+  border-radius: 11px;
+  font-size: 12px;
+  background: #0a1b2ced;
+}
+#windToggle[aria-pressed='true'] {
+  border-color: #83e5d356;
+}
+#legend {
+  z-index: 4;
+}
+#ui:before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 110px;
+  opacity: 0;
+  background: linear-gradient(180deg, rgba(2, 9, 19, 0.82), rgba(3, 12, 27, 0.47) 49%, transparent);
+  transition: opacity 0.21s;
+}
+#ui.near:before {
+  opacity: 1;
+}
+#ui.near .brand-mark,
+#ui.near #bar {
+  text-shadow: 0 1px 8px #00111e;
+}
+#ui.near #bar svg {
+  filter: drop-shadow(0 1px 5px #031220ba);
+}
+#ui.near #bar .action-group button:not(:disabled) {
+  color: #eaf8ff;
+}
+.dropping:after {
+  content: '松开载入星球存档';
+  position: absolute;
+  inset: 16px;
+  z-index: 72;
+  display: grid;
+  place-items: center;
+  border-radius: 21px;
+  border: 2px dashed #8ef6d9;
+  color: #e3fff6;
+  background: rgba(5, 27, 38, 0.8);
+  backdrop-filter: blur(8px);
+  font-weight: 600;
+  letter-spacing: 2px;
+  font-size: 19px;
+  pointer-events: none;
+}
+#live:disabled {
+  opacity: 1;
+  color: #8daaba;
+}
+#live:enabled {
+  color: #90eed0;
+  border-radius: 5px;
+  background: #63e7c211;
+  padding: 2px 5px;
+}
+.world-grid img {
+  mask-image: radial-gradient(ellipse, #000 65%, transparent 71.2%);
+}
+.export-modal .options-grid button {
+  display: grid;
+  grid-template-columns: 25px 1fr;
+  align-items: center;
+  justify-items: start;
+  padding: 11px 14px;
+  column-gap: 10px;
+  row-gap: 2px;
+}
+.export-modal .options-grid button svg {
+  grid-row: span 2;
+}
+.export-modal #exportPreview {
+  max-height: 30vh;
+}
+@media (max-width: 520px) {
+  .export-modal .options-grid button {
+    display: flex;
+    align-items: flex-start;
+    font-size: 13px;
+    gap: 4px;
+    padding: 9px 11px;
+  }
+  .export-modal .options-grid button span {
+    font-size: 10px;
+  }
+  .export-modal .options-grid button svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+#dotCursor {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  background: #ffcf82;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 2px #161f40c9,
+    0 0 17px #ffeebb;
+}
+#editReport {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: absolute;
+  top: clamp(18px, 3.1vh, 39px);
+  left: var(--globe-x);
+  transform: translateX(-50%);
+  padding: 6px 7px 6px 17px;
+  font-size: 12.5px;
+  color: #cedee9;
+  border-radius: 12px;
+  z-index: 8;
+  max-width: min(460px, 42vw);
+  width: max-content;
+  background: #0c1e2ef0;
+}
+#editReport button {
+  padding: 6px 10px;
+  color: var(--mint);
+  background: rgba(78, 200, 171, 0.115);
+  white-space: nowrap;
+  flex: none;
+}
+#editReport button:hover {
+  background-color: rgba(78, 200, 171, 0.23);
+}
+.profile-actions {
+  display: flex;
+  gap: 7px;
+}
+.profile-actions .secondary {
+  padding: 6px 7px;
+  font-size: 12px;
+  flex: 1;
+  gap: 6px;
+  white-space: nowrap;
+}
+.profile-actions .secondary[aria-pressed='true'] {
+  border-color: #97f8dc50;
+  color: var(--mint);
+  background-color: #73e9cb12;
+}
+#profile .section-head {
+  margin-bottom: 12px;
+}
+.profile-key,
+.plot-caps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #9eb3c7;
+  font-size: 11.5px;
+}
+.profile-key span {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.profile-key span:before {
+  content: '';
+  display: block;
+  flex: none;
+  width: 12px;
+  height: 3px;
+  border-radius: 1px;
+  background: #bbccd5;
+}
+.profile-key span:last-child:before {
+  background: #73dcbf;
+}
+.section-plot {
+  cursor: crosshair;
+  position: relative;
+  touch-action: none;
+}
+.section-plot:focus-visible {
+  outline: 1px solid var(--mint);
+}
+.section-plot svg {
+  margin: 5px 0 4px;
+  overflow: hidden;
+  height: clamp(72px, 11.7vh, 123px);
+}
+.plot-caps {
+  font-size: 11px;
+}
+.section-detail {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.section-detail .sample-row {
+  min-height: 23px;
+}
+.section-detail > div:first-child {
+  font-weight: 550;
+  color: #ffda9e;
+  margin-bottom: 5px;
+  font-size: 12px;
+}
+.section-foot {
+  font-size: 11.5px;
+  color: #93aabd;
+  line-height: 1.75;
+  margin-top: 8px;
+}
+@media (max-width: 1210px) {
+  #editReport {
+    top: 72px;
+    max-width: 60vw;
+  }
+}
+@media (max-width: 780px) {
+  #editReport {
+    left: 50%;
+    max-width: 94vw;
+    font-size: 11.5px;
+    padding-left: 11px;
+    gap: 7px;
+  }
+  #legend {
+    width: min(300px, calc(100vw - 109px));
+    gap: 8px;
+    left: calc(var(--globe-x) - 37px);
+  }
+  #ui:not(:has(#windToggle:not([hidden]))) #legend {
+    left: var(--globe-x);
+    width: min(300px, calc(100vw - 26px));
+  }
+  #windToggle {
+    left: calc(50% + min(121px, 50vw - 85px));
+    padding: 0 9px;
+    gap: 5px;
+    bottom: calc(var(--ui-bottom) + 148px);
+    height: 38px;
+  }
+  #ui:has(#brush:not([hidden])) #windToggle {
+    bottom: calc(var(--ui-bottom) + 219px);
+  }
+}
+@media (max-height: 707px) and (min-width: 781px) {
+  #windToggle {
+    bottom: 83px;
+  }
+}
+@media (max-width: 1120px) and (min-width: 781px) {
+  .section-foot {
+    display: none;
+  }
+}
+@media (max-height: 545px) {
+  #windToggle,
+  #ui:has(#brush:not([hidden])) #windToggle {
+    bottom: 62px;
+  }
+}
